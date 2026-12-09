@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The explicit cutoff starts at d = 2. Equal positive weights and ground-level ties are allowed, and g₀ is defined by the dimension bound.",
+      "clause": "degree-and-weights",
+      "conclusion": "The weight hypotheses guard a universal implication whose conclusion concerns the same vector and the product C.",
+      "definitions": "Section II writes Gibbs populations using the energy levels indexed from zero, with E₀ = 0 for a ground level. Fin d gives exactly those indices.",
+      "dependencies": "Section II gives the Gibbs model. At β = 1 the energies log(g₀/gᵢ) realize any allowed vector up to its common normalization.",
+      "hypotheses": "Every Gibbs entry is strictly positive and each entry is at most the zeroth one. A common positive rescaling preserves both tests and all thermal constraints.",
+      "nonvacuity": "The registered upstream instance uses d = 5 and the positive weight vector (8, 7, 4, 2, 3) with maximal zeroth entry.",
+      "quantifiers": "The implication ranges over every natural dimension at least two and every real vector indexed by Fin d. Both scalar tests quantify over all level indices.",
+      "scope_and_credit": "Section IV.B says d-dimensional space. The frozen statement makes the dimension-at-least-two convention explicit for the subspace decomposition setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero matrix entries are allowed. The positive weight scaling mentioned in the manuscript leaves the linear stationarity equation equivalent.",
+      "clause": "common-thermal-polytope",
+      "conclusion": "Membership gives the ambient convex set whose extreme points can be used in the factorization and conclusion.",
+      "definitions": "Matrix.colStochastic enforces nonnegative entries and unit column sums. The matrix-vector product T *ᵥ g = g imposes Gibbs preservation.",
+      "dependencies": "Paper §II, Definition 1 and its following equivalence give the matrix model. The frozen target imports Mathlib matrix stochasticity.",
+      "hypotheses": "All three extreme-point hypotheses call the same thermalProcesses g definition, so one Gibbs vector governs A, B and C.",
+      "nonvacuity": "The identity is a column-stochastic Gibbs-preserving matrix. The fixed upstream declaration also supplies thermal examples satisfying the target antecedents.",
+      "quantifiers": "Each member of the common set is a real matrix with row and column indices in Fin d. Its nonnegativity and column sums are required across all indices.",
+      "scope_and_credit": "The source characterizes thermal processes on populations of energy-diagonal states. The frozen target uses that real matrix characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no hypothesis of distinctness among the matrices. Matrix entries or weights on the allowed boundaries remain subject to the same extreme-point test.",
+      "clause": "three-extreme-points",
+      "conclusion": "Only triples passing all three extreme-point assumptions can trigger the conjectured failure of detailed balance.",
+      "definitions": "Set.extremePoints uses the extreme points of the entire Gibbs-preserving column-stochastic set over the real numbers, including membership in that set.",
+      "dependencies": "Mathlib.Analysis.Convex.Extreme supplies the extreme-point predicate. The ambient set is the one supplied by the paper’s matrix model.",
+      "hypotheses": "Conjecture 1 calls the product C extremal and separately calls each factor extremal. Each of these three assumptions occurs in the target.",
+      "nonvacuity": "The registered upstream call supplies A_extreme, B_extreme and C_extreme for its five-level triple.",
+      "quantifiers": "After the weight assumptions the implication quantifies over every ordered triple A, B and C of real matrices of the fixed dimension.",
+      "scope_and_credit": "The three extremality conditions are attributed to Conjecture 1. The fixed TrureTuring work supplies a later counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A and B may have overlapping active levels and their product ordering remains the one written in the paper.",
+      "clause": "ordered-product",
+      "conclusion": "This hypothesis links the matrix tested for self-duality to the two extreme proper-subspace factors.",
+      "definitions": "The star denotes ordinary matrix multiplication on the common finite index set. With column state vectors it composes B followed by A.",
+      "dependencies": "Matrix multiplication is the operation underlying the composition written as AB in §IV.B, Conjecture 1.",
+      "hypotheses": "The authors explicitly specify C = AB. The Lean equality adds no commutation or averaging assumptions.",
+      "nonvacuity": "The fixed upstream result supplies an equality named product on the same five-level triple.",
+      "quantifiers": "For every quantified triple, the condition compares the complete matrix C with the ordered product of A and B.",
+      "scope_and_credit": "This numbered conjecture concerns one product of two factors. The broader convex-mixture problem occurs separately in §VI.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two witnesses can differ and the active sets can overlap. In dimension two a thermal factor fixing a level is the identity and the product then splits.",
+      "clause": "proper-subspace-factors",
+      "conclusion": "Fixing one level leaves the factor acting nontrivially on at most d − 1 levels, exactly the hypothesis of Conjecture 1.",
+      "definitions": "The target uses T k k = 1. Unit column sum zeros the other entries in column k, and positive Gibbs preservation zeros the other entries in row k.",
+      "dependencies": "The argument uses the paper’s column and Gibbs conditions, §III’s treatment of a trivial level, and frozen Target.lean lines 11–14.",
+      "hypotheses": "Each factor is already a thermal process and hence is nonnegative, column stochastic and preserving the strictly positive common Gibbs vector.",
+      "nonvacuity": "The registered five-level refutation supplies fewer_levels.1 and fewer_levels.2, with its A fixing level 4 and its B fixing level 0.",
+      "quantifiers": "The fixed-level predicate supplies one existential index for A and a separately quantified existential index for B.",
+      "scope_and_credit": "The fixed-level equality translates the paper’s proper-subspace action within its energy-level matrix model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both blocks must contain a level, so empty blocks are excluded. The bipartition may be any subset of levels, including a singleton.",
+      "clause": "no-lower-dimensional-direct-sum",
+      "conclusion": "The equivalent finite partition test excludes exactly the direct sums forbidden in the numbered conjecture. A split into several blocks gives a two-block split.",
+      "definitions": "The two blocks then preserve the restricted Gibbs vectors and remain column stochastic. A strict convex decomposition of a block would extend to one of C.",
+      "dependencies": "The equivalence uses C’s extremality, the stochastic and Gibbs constraints, and the exact two-sided cross-block test in the frozen target.",
+      "hypotheses": "C is an extreme point and C is required to satisfy irreducible. Extremality of C forces each block of a hypothetical splitting to be extreme.",
+      "nonvacuity": "The fixed upstream refutation supplies C_irreducible for its five-level product despite the two factors each fixing a level.",
+      "quantifiers": "The forbidden witness is a level subset with nonempty complement and both orientations of cross-block entries zero for every pair of indices.",
+      "scope_and_credit": "Section IV.B p. 6 begins explaining the exclusion using disjoint-subspace factors. The complete numbered statement applies it to all lower-dimensional direct sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For i = j the balance equation is automatic. Each direction of a pair is handled by the same weighted equality.",
+      "clause": "gibbs-conjugation",
+      "conclusion": "The entrywise equalities characterize self-duality, which the final implication asserts fails under its assumptions.",
+      "definitions": "With D = diag(g) the ij entry of D Cᵀ D⁻¹ is Cⱼᵢ gᵢ/gⱼ. Multiplication by gⱼ gives the frozen entrywise equality.",
+      "dependencies": "Section IV.B derives the weighted conjugate as diagonal Gibbs conjugation of the transpose. Rescaling D and its inverse cancels.",
+      "hypotheses": "Strict positivity makes every Gibbs entry nonzero and gives a well-defined inverse for the diagonal matrix.",
+      "nonvacuity": "The fixed five-level result supplies C_selfDual, and the identity provides a basic self-dual thermal process.",
+      "quantifiers": "The Lean equality must hold for every ordered pair of levels. The manuscript expresses the same condition as one matrix equality.",
+      "scope_and_credit": "The diagram-free entrywise definition is a translation of the authors’ detailed-balance symmetry on classical populations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs automatically satisfy the equality. With d at least two there are distinct pairs on which failure of balance can occur.",
+      "clause": "negative-conclusion",
+      "conclusion": "The registered proposition concludes failure of self-duality. A solution may negate that proposition, as the fixed upstream result does.",
+      "definitions": "Negating the universal balance condition is classically equivalent to the existence of a pair at which the two weighted entries differ.",
+      "dependencies": "Apply the classical equivalence of the negated universal to the exact weighted equation from the §IV.B conjugation.",
+      "hypotheses": "The conclusion follows the entire antecedent list, including irreducibility of C and proper-subspace action of both extreme factors.",
+      "nonvacuity": "The pinned TrureTuring declaration supplies a five-level triple meeting the antecedents whose product satisfies all balance equalities.",
+      "quantifiers": "The conjecture is universal in dimensions, weights and eligible triples. Its conclusion negates the balance equalities quantified over every pair.",
+      "scope_and_credit": "The numbered Conjecture 1 governs the direction and the paper’s discussion repeats the self-dual non-decomposability reading. TrureTuring is credited for the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "529d932565d09b6c38130cd789d0eaa33269550d07347ca9853d7b66f48f67f1",
+  "repository": "lean4human/L4H-20261209-175310-F064-MazurekHorodeckiThermalProcessConjecture1",
+  "reviewer_operation": "site-review-MoSm3gnj0ItQQzThZs2XIPSHeZ7nvi980lFkLRXdNJI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the complete numbered Conjecture 1 in §IV.B, the beginning of its direct-sum explanation on p. 6, the Gibbs matrix characterization in §II, and the conjugation formula leading into the conjecture. The exact frozen excerpts and Lean fragments account for the admissible dimension and weights, the ambient thermal polytope, three extreme points, the ordered product, both proper-subspace factors, the direct-sum exclusion and the negative detailed-balance conclusion. The numbered conjecture is the source of the implication. The introduction contains a differing informal summary while §VI restates the numbered direction. The later TrureTuring refutation applies within the stated domain.",
+  "source_digest": "641248f993149ae276593ae67ccf3d5948626d8b93316cdb5fedcf015acd4fef",
+  "target_id": "proposition"
+}
