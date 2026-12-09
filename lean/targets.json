@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175310-F064-MazurekHorodeckiThermalProcessConjecture1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 2$ and let $g=(g_0,\\ldots,g_{d-1})$ be positive Gibbs weights with $g_i\\le g_0$ for all $i$. The thermal processes for $g$ form the polytope\n\n$$\n\\mathrm{TP}(g)=\\{T\\in\\mathbb{R}^{d\\times d}: T_{ij}\\ge 0\\ \\text{for all }i,j,\\ \\sum_i T_{ij}=1\\ \\text{for all }j,\\ Tg=g\\}.\n$$\n\nLet $A,B,C$ be extreme points of $\\mathrm{TP}(g)$ with $C=AB$. Suppose each of $A$ and $B$ fixes at least one level, and suppose $C$ admits no direct-sum decomposition into extreme thermal processes on lower-dimensional sets of levels. Prove or disprove that $C$ fails self-duality, meaning that $C_{ij}g_j\\ne C_{ji}g_i$ for at least one pair of levels $i,j$.",
+          "title": "Mazurek–Horodecki Conjecture 1 on factorization and self-duality of extreme thermal processes",
+          "value": "The conjecture tests whether detailed balance can obstruct factoring extreme thermal processes into operations on proper subsets of levels."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$，Gibbs 权重 $g=(g_0,\\ldots,g_{d-1})$ 的各项均为正，且对所有 $i$ 有 $g_i\\le g_0$。相应的热过程构成多面体\n\n$$\n\\mathrm{TP}(g)=\\{T\\in\\mathbb{R}^{d\\times d}: T_{ij}\\ge 0\\ \\forall i,j,\\ \\sum_i T_{ij}=1\\ \\forall j,\\ Tg=g\\}.\n$$\n\n设 $A,B,C$ 是 $\\mathrm{TP}(g)$ 的极端点，且 $C=AB$。假定 $A$ 和 $B$ 各自固定至少一个能级，并且 $C$ 无法写成若干较低维能级集合上的极端热过程的直和。请证明或否证：$C$ 不自对偶，即至少存在一对能级 $i,j$ 使 $C_{ij}g_j\\ne C_{ji}g_i$。",
+          "title": "Mazurek–Horodecki 关于极端热过程分解与自对偶性的猜想 1",
+          "value": "该猜想检验详细平衡能否阻止将极端热过程分解为仅作用于真子集能级的操作。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paweł Mazurek",
+          "Michał Horodecki"
+        ],
+        "locator": "arXiv:1707.06869v2, §IV.B “Detailed balance symmetry”, Conjecture 1, p. 6, left column. The explanation of the direct-sum exclusion continues on p. 7.",
+        "path": "README.md",
+        "prior_credit": "Mazurek and Horodecki pose Conjecture 1 in the cited version. The pinned TrureTuring declaration gives a five-level refutation already under pairwise distinct Gibbs weights.",
+        "revision": "ca3b0b0d75b153f41941b75df183f196dada37b1",
+        "sha256": "641248f993149ae276593ae67ccf3d5948626d8b93316cdb5fedcf015acd4fef"
+      },
+      "state": "preparing",
+      "target_digest": "0bde3d7c630d6f19521f040289486fb5f92232345988c757932b9c970a034ab1"
+    }
+  }
 }
