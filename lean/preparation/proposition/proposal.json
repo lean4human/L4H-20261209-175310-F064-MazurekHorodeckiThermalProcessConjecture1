@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ and let $g=(g_0,\\ldots,g_{d-1})$ be positive Gibbs weights with $g_i\\le g_0$ for all $i$.",
+      "id": "degree-and-weights",
+      "lean_fragment": "∀ (d : ℕ) (hd : 2 ≤ d) (g : Fin d → ℝ),\n    (∀ i, 0 < g i) →\n    (∀ i, g i ≤ g ⟨0, by omega⟩) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The thermal processes for $g$ form the polytope\n\n$$\n\\mathrm{TP}(g)=\\{T\\in\\mathbb{R}^{d\\times d}: T_{ij}\\ge 0\\ \\text{for all }i,j,\\ \\sum_i T_{ij}=1\\ \\text{for all }j,\\ Tg=g\\}.\n$$",
+      "id": "common-thermal-polytope",
+      "lean_fragment": "{T | T ∈ Matrix.colStochastic ℝ (Fin d) ∧ T *ᵥ g = g}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A,B,C$ be extreme points of $\\mathrm{TP}(g)$",
+      "id": "three-extreme-points",
+      "lean_fragment": "A ∈ Set.extremePoints ℝ (MazurekHorodeckiThermalProcess.thermalProcesses g) →\n      B ∈ Set.extremePoints ℝ (MazurekHorodeckiThermalProcess.thermalProcesses g) →\n      C ∈ Set.extremePoints ℝ (MazurekHorodeckiThermalProcess.thermalProcesses g) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $C=AB$.",
+      "id": "ordered-product",
+      "lean_fragment": "C = A * B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose each of $A$ and $B$ fixes at least one level",
+      "id": "proper-subspace-factors",
+      "lean_fragment": "MazurekHorodeckiThermalProcess.actsOnFewerLevels A →\n      MazurekHorodeckiThermalProcess.actsOnFewerLevels B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and suppose $C$ admits no direct-sum decomposition into extreme thermal processes on lower-dimensional sets of levels.",
+      "id": "no-lower-dimensional-direct-sum",
+      "lean_fragment": "¬ ∃ S : Finset (Fin d), S.Nonempty ∧ Sᶜ.Nonempty ∧\n    ∀ i j, ((i ∈ S ∧ j ∉ S) ∨ (i ∉ S ∧ j ∈ S)) → T i j = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Self-duality means $C=DC^{\\mathsf{T}}D^{-1}$ with $D=\\operatorname{diag}(g)$.",
+      "id": "gibbs-conjugation",
+      "lean_fragment": "∀ i j, T i j * g j = T j i * g i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $C$ fails self-duality, meaning that $C_{ij}g_j\\ne C_{ji}g_i$ for at least one pair of levels $i,j$.",
+      "id": "negative-conclusion",
+      "lean_fragment": "¬ MazurekHorodeckiThermalProcess.selfDual g C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca3b0b0d75b153f41941b75df183f196dada37b1",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the two-factor implication in the Gibbs-preserving column-stochastic matrix model, with separate fixed-level witnesses and a nontrivial block splitting excluded.",
+      "credit": "Paweł Mazurek and Michał Horodecki posed Conjecture 1 in the cited paper. The pinned TrureTuring result supplies a later five-level refutation with distinct positive Gibbs weights.",
+      "motivation": "The conjecture tests whether detailed balance obstructs building an extreme thermal process from operations that each leave some energy level untouched.",
+      "statement": "Let $d\\ge 2$ and let $g=(g_0,\\ldots,g_{d-1})$ be positive Gibbs weights with $g_i\\le g_0$ for all $i$. The thermal processes for $g$ form the polytope\n\n$$\n\\mathrm{TP}(g)=\\{T\\in\\mathbb{R}^{d\\times d}: T_{ij}\\ge 0\\ \\text{for all }i,j,\\ \\sum_i T_{ij}=1\\ \\text{for all }j,\\ Tg=g\\}.\n$$\n\nLet $A,B,C$ be extreme points of $\\mathrm{TP}(g)$ with $C=AB$. Suppose each of $A$ and $B$ fixes at least one level, and suppose $C$ admits no direct-sum decomposition into extreme thermal processes on lower-dimensional sets of levels. Prove or disprove that $C$ fails self-duality, meaning that $C_{ij}g_j\\ne C_{ji}g_i$ for at least one pair of levels $i,j$.",
+      "title": "Mazurek–Horodecki Conjecture 1 on factorization and self-duality of extreme thermal processes"
+    },
+    "zh": {
+      "contribution": "形式命题在保持 Gibbs 权重的列随机矩阵模型中表述该二因子蕴含，允许两个因子固定不同能级，并排除乘积的非平凡块对角分割。",
+      "credit": "Paweł Mazurek 和 Michał Horodecki 在所引论文提出猜想 1。固定的 TrureTuring 声明随后以互异正 Gibbs 权重给出五能级否证。",
+      "motivation": "该猜想检验详细平衡能否阻止把极端热过程写成两个各自固定至少一个能级的极端热过程的乘积。",
+      "statement": "设 $d\\ge 2$，Gibbs 权重 $g=(g_0,\\ldots,g_{d-1})$ 的各项均为正，且对所有 $i$ 有 $g_i\\le g_0$。相应的热过程构成多面体\n\n$$\n\\mathrm{TP}(g)=\\{T\\in\\mathbb{R}^{d\\times d}: T_{ij}\\ge 0\\ \\forall i,j,\\ \\sum_i T_{ij}=1\\ \\forall j,\\ Tg=g\\}.\n$$\n\n设 $A,B,C$ 是 $\\mathrm{TP}(g)$ 的极端点，且 $C=AB$。假定 $A$ 和 $B$ 各自固定至少一个能级，并且 $C$ 无法写成若干较低维能级集合上的极端热过程的直和。请证明或否证：$C$ 不自对偶，即至少存在一对能级 $i,j$ 使 $C_{ij}g_j\\ne C_{ji}g_i$。",
+      "title": "Mazurek–Horodecki 关于极端热过程分解与自对偶性的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175310-F064-MazurekHorodeckiThermalProcessConjecture1",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included and makes the antecedent impossible when both factors fix a level. The paper says d-dimensional, and the frozen question makes the d ≥ 2 convention explicit. Extending the fixed-level predicate to dimension one would admit a trivial identity example. Tied positive Gibbs weights are allowed.",
+    "correspondence": {
+      "conclusion": "The product fails detailed balance, equivalently some pair of Gibbs-weighted opposite entries differs. The fixed proposition has the direction of the numbered conjecture.",
+      "correspondence": "Nonnegativity, column sums and Gibbs preservation supply the level-fixing equivalence. Extremality makes any diagonal blocks extreme. Positivity clears the denominator in the paper’s conjugation formula.",
+      "definitions": "Use the §II Gibbs-preserving column-stochastic model and §IV.B weighted conjugate. A fixed level is an identity row and column, and a direct sum is equivalent to a two-block splitting for an extreme product.",
+      "hypotheses": "Use one positive Gibbs vector with maximal zeroth entry, three extreme points of its process set, the ordered product C = AB, one fixed level in each factor, and both cross-blocks excluded for every nontrivial splitting of C.",
+      "reviewer": "site-review-MoSm3gnj0ItQQzThZs2XIPSHeZ7nvi980lFkLRXdNJI",
+      "scope": "The frozen target states the dimension-at-least-two convention for the decomposition setting and allows repeated weights. The registered TrureTuring disproof already applies in the distinct-weight subdomain.",
+      "source_statement": "Mazurek and Horodecki, arXiv:1707.06869v2, §IV.B, Conjecture 1, p. 6 left column. Its explanation begins with disjoint-subspace factors at the end of that column. The proposition to register is the authors’ numbered implication."
+    },
+    "dependencies": "The source definitions are in §II and §IV.B. The frozen target uses Mathlib’s extreme points and column-stochastic matrices. TrureTuring is a dependency of the prepared Solution.lean citation.",
+    "domains": "Use finite energy levels indexed by Fin d, real matrices and a strictly positive Gibbs vector with the ground-level coordinate maximal. A common positive scaling preserves all process conditions.",
+    "nonvacuity": "The registered five-level example supplies all antecedents and satisfies detailed balance, yielding a disproof of the universal implication.",
+    "preparer": "site-publication-ca3b0b0d75b153f41941b75df183f196dada37b1",
+    "reviewer": "site-review-MoSm3gnj0ItQQzThZs2XIPSHeZ7nvi980lFkLRXdNJI",
+    "source_sha256": "641248f993149ae276593ae67ccf3d5948626d8b93316cdb5fedcf015acd4fef",
+    "target_digest": "0bde3d7c630d6f19521f040289486fb5f92232345988c757932b9c970a034ab1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paweł Mazurek",
+      "Michał Horodecki"
+    ],
+    "locator": "arXiv:1707.06869v2, §IV.B “Detailed balance symmetry”, Conjecture 1, p. 6, left column. The explanation of the direct-sum exclusion continues on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Mazurek and Horodecki pose Conjecture 1 in the cited version. The pinned TrureTuring declaration gives a five-level refutation already under pairwise distinct Gibbs weights.",
+    "revision": "ca3b0b0d75b153f41941b75df183f196dada37b1",
+    "sha256": "641248f993149ae276593ae67ccf3d5948626d8b93316cdb5fedcf015acd4fef"
+  },
+  "source_digest": "641248f993149ae276593ae67ccf3d5948626d8b93316cdb5fedcf015acd4fef",
+  "sources": {
+    "README.md": {
+      "sha256": "641248f993149ae276593ae67ccf3d5948626d8b93316cdb5fedcf015acd4fef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Extreme\nimport Mathlib.LinearAlgebra.Matrix.Stochastic\n\nopen scoped BigOperators Matrix\n\n/-- Column-stochastic matrices preserving the Gibbs weights. -/\ndef MazurekHorodeckiThermalProcess.thermalProcesses {d : ℕ} (g : Fin d → ℝ) :\n    Set (Matrix (Fin d) (Fin d) ℝ) :=\n  {T | T ∈ Matrix.colStochastic ℝ (Fin d) ∧ T *ᵥ g = g}\n\n/-- A thermal process acts on fewer than all levels when it fixes a level. -/\ndef MazurekHorodeckiThermalProcess.actsOnFewerLevels {d : ℕ}\n    (T : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ∃ k, T k k = 1\n\n/-- Self-duality under the Gibbs-weighted conjugation. -/\ndef MazurekHorodeckiThermalProcess.selfDual {d : ℕ} (g : Fin d → ℝ)\n    (T : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ∀ i j, T i j * g j = T j i * g i\n\n/-- The levels have no nontrivial block diagonal splitting for this process. -/\ndef MazurekHorodeckiThermalProcess.irreducible {d : ℕ}\n    (T : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ¬ ∃ S : Finset (Fin d), S.Nonempty ∧ Sᶜ.Nonempty ∧\n    ∀ i j, ((i ∈ S ∧ j ∉ S) ∨ (i ∉ S ∧ j ∈ S)) → T i j = 0\n\n/-- Mazurek and Horodecki, arXiv:1707.06869v2, §IV.B, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (hd : 2 ≤ d) (g : Fin d → ℝ),\n    (∀ i, 0 < g i) →\n    (∀ i, g i ≤ g ⟨0, by omega⟩) →\n    ∀ A B C : Matrix (Fin d) (Fin d) ℝ,\n      A ∈ Set.extremePoints ℝ (MazurekHorodeckiThermalProcess.thermalProcesses g) →\n      B ∈ Set.extremePoints ℝ (MazurekHorodeckiThermalProcess.thermalProcesses g) →\n      C ∈ Set.extremePoints ℝ (MazurekHorodeckiThermalProcess.thermalProcesses g) →\n      C = A * B →\n      MazurekHorodeckiThermalProcess.actsOnFewerLevels A →\n      MazurekHorodeckiThermalProcess.actsOnFewerLevels B →\n      MazurekHorodeckiThermalProcess.irreducible C →\n      ¬ MazurekHorodeckiThermalProcess.selfDual g C\n",
+    "state": "preparing",
+    "target_digest": "0bde3d7c630d6f19521f040289486fb5f92232345988c757932b9c970a034ab1"
+  },
+  "target_id": "proposition"
+}
